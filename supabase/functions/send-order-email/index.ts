@@ -112,13 +112,6 @@ Deno.serve(async (req) => {
       html: `<h2>Novo Pedido de Orçamento</h2><p><strong>Nome:</strong> ${sanitizedName}</p><p><strong>Email:</strong> ${sanitizedEmail}</p><p><strong>Serviços:</strong></p><ul>${servicesHtml}</ul><p><strong>Prazo:</strong> ${sanitizedDeadline}</p>`,
     });
 
-    await sendEmail({
-      from: "OptiStrat <noreply@resend.dev>",
-      to: [sanitizedEmail],
-      subject: "Recebemos seu pedido de orçamento!",
-      html: `<h1>Obrigado, ${sanitizedName}!</h1><p>Recebemos seu pedido de orçamento e nossa equipe já está analisando.</p><p><strong>Serviços solicitados:</strong></p><ul>${servicesHtml}</ul><p>Atenciosamente,<br>Equipe OptiStrat</p>`,
-    });
-
     return new Response(JSON.stringify({ success: true }), {
       status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
